@@ -413,6 +413,21 @@ module pulp_soc import dm::*; #(
         .AXI_USER_WIDTH ( AXI_USER_WIDTH    )
     ) s_data_out_bus ();
 
+    //********************************************************
+    //********************** AXI GCD *************************
+    //********************************************************
+    AXI_LITE #(
+    	.AXI_ADDR_WIDTH(32),
+        .AXI_DATA_WIDTH(32)
+    ) axi_lite_to_gcd();
+
+    axi_gcd_wrapper axi_gcd_wrapper_0
+    (
+        .aclk(s_soc_clk),
+        .aresetn(s_soc_rstn),
+        .s_axi_gcd(axi_lite_to_gcd)
+    );
+
     //assign s_data_out_bus.aw_atop = 6'b0;
 
     FLL_BUS #(
@@ -803,7 +818,8 @@ module pulp_soc import dm::*; #(
         .apb_peripheral_bus    ( s_apb_periph_bus    ),
         .l2_interleaved_slaves ( s_mem_l2_bus        ),
         .l2_private_slaves     ( s_mem_l2_pri_bus    ),
-        .boot_rom_slave        ( s_mem_rom_bus       )
+        .boot_rom_slave        ( s_mem_rom_bus       ),
+        .axi_lite_to_gcd       ( axi_lite_to_gcd     )  //MODIFICATION : ADDED AXI LITE BUS HERE TO CONNECT TO AXI GCD
         );
 
     /* Debug Subsystem */

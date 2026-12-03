@@ -111,6 +111,11 @@ udma/udma_filter:
 udma/udma_external_per:
   commit: v1.0.0
   domain: [soc]
+udma_gcd:
+  commit: v0.1
+  server: https://github.com
+  group: ic-design-pme
+  domain: [soc]
 hwpe-mac-engine:
   commit: v1.2
   domain: [cluster, soc]

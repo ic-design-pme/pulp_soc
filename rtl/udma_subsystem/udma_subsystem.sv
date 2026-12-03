@@ -118,6 +118,10 @@ module udma_subsystem
 `else
     localparam N_EXT_PER = 0;
 `endif
+    ////////////////////////////////////////////////////////////////////////////
+    // Modification
+    localparam N_GCD     = 1;
+    ////////////////////////////////////////////////////////////////////////////
 
     localparam N_RX_CHANNELS =   N_SPI + N_HYPER + N_MRAM + N_JTAG + N_SDIO + N_UART + N_I2C + N_I2S + N_CAM + 2*N_CSI2 + N_FPGA + N_EXT_PER;
     localparam N_TX_CHANNELS = 2*N_SPI + N_HYPER + N_MRAM + N_JTAG + N_SDIO + N_UART + N_I2C + N_I2S + N_FPGA + N_EXT_PER;
@@ -127,7 +131,11 @@ module udma_subsystem
     localparam N_STREAMS         =   N_FILTER;
     localparam STREAM_ID_WIDTH   = 1;//$clog2(N_STREAMS)
 
-    localparam N_PERIPHS = N_SPI + N_HYPER + N_UART + N_MRAM + N_I2C + N_CAM + N_I2S + N_CSI2 + N_SDIO + N_JTAG + N_FILTER + N_FPGA + N_EXT_PER;
+    ////////////////////////////////////////////////////////////////////////////
+    //localparam N_PERIPHS = N_SPI + N_HYPER + N_UART + N_MRAM + N_I2C + N_CAM + N_I2S + N_CSI2 + N_SDIO + N_JTAG + N_FILTER + N_FPGA + N_EXT_PER;
+    // Modification
+    localparam N_PERIPHS = N_SPI + N_HYPER + N_UART + N_MRAM + N_I2C + N_CAM + N_I2S + N_CSI2 + N_SDIO + N_JTAG + N_FILTER + N_FPGA + N_EXT_PER + N_GCD;
+    ////////////////////////////////////////////////////////////////////////////
 
     //TX Channels
     localparam CH_ID_TX_UART    = 0;
@@ -155,6 +163,10 @@ module udma_subsystem
     localparam PER_ID_CAM     = PER_ID_I2S+1;       //6
     localparam PER_ID_FILTER  = PER_ID_CAM+1;       //7
     localparam PER_ID_EXT_PER = PER_ID_FILTER+1;    //8
+    ////////////////////////////////////////////////////////////////////////////
+    // Modification
+    localparam PER_ID_GCD     = PER_ID_FILTER+1;
+    ////////////////////////////////////////////////////////////////////////////
 
 
     localparam CH_ID_EXT_TX_FILTER = 0;
@@ -967,4 +979,20 @@ module udma_subsystem
         .data_rx_ready_i     ( s_rx_ch_ready[CH_ID_RX_EXT_PER]       )
     );
 `endif
+
+    //PER_ID 9
+    udma_gcd_top i_gcd
+    (
+        .sys_clk_i           ( s_clk_periphs_core[PER_ID_GCD]    ),
+        .periph_clk_i        ( s_clk_periphs_per[PER_ID_GCD]     ),
+        .rstn_i              ( sys_resetn_i                      ),
+
+        .cfg_data_i          ( s_periph_data_to                  ),
+        .cfg_addr_i          ( s_periph_addr                     ),
+        .cfg_valid_i         ( s_periph_valid[PER_ID_GCD]        ),
+        .cfg_rwn_i           ( s_periph_rwn                      ),
+        .cfg_ready_o         ( s_periph_ready[PER_ID_GCD]        ),
+        .cfg_data_o          ( s_periph_data_from[PER_ID_GCD]    )
+    );
+
 endmodule

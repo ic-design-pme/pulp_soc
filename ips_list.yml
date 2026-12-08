@@ -112,7 +112,7 @@ udma/udma_external_per:
   commit: v1.0.0
   domain: [soc]
 udma_gcd:
-  commit: v0.1
+  commit: v0.2
   server: https://github.com
   group: ic-design-pme
   domain: [soc]

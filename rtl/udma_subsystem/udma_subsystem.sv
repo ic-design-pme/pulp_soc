@@ -266,6 +266,8 @@ module udma_subsystem
     logic s_filter_eot_evt;
     logic s_filter_act_evt;
 
+    logic s_gcd_itrpt_done;
+
 
     integer i;
 
@@ -992,7 +994,13 @@ module udma_subsystem
         .cfg_valid_i         ( s_periph_valid[PER_ID_GCD]        ),
         .cfg_rwn_i           ( s_periph_rwn                      ),
         .cfg_ready_o         ( s_periph_ready[PER_ID_GCD]        ),
-        .cfg_data_o          ( s_periph_data_from[PER_ID_GCD]    )
+        .cfg_data_o          ( s_periph_data_from[PER_ID_GCD]    ),
+
+        .itrpt_done_o        ( s_gcd_itrpt_done                  )
     );
+    assign s_events[4*(PER_ID_EXT_PER)+0] = 1'b0;
+    assign s_events[4*(PER_ID_EXT_PER)+1] = 1'b0;
+    assign s_events[4*(PER_ID_EXT_PER)+2] = s_gcd_itrpt_done; // Event ID 34 (4*8+2)
+    assign s_events[4*(PER_ID_EXT_PER)+3] = 1'b0;
 
 endmodule
